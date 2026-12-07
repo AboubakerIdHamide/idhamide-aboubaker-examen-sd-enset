@@ -1,4 +1,11 @@
 package net.sdia.beneficiriesservice.command.dto;
 
-public record CreateBenficiaryRequest() {
+import net.sdia.beneficiriesservice.common.enums.BenificiaryType;
+
+public record CreateBenficiaryRequest(
+        String id,
+        String name,
+        String rib,
+        BenificiaryType type
+) {
 }
