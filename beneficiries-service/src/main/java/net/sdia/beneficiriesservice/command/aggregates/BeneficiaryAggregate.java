@@ -23,6 +23,8 @@ public class BeneficiaryAggregate {
     public BeneficiaryAggregate(CreateBeneficiaryCommand command) {
         if (command.name() == null || command.name().isBlank())
             throw new IllegalArgumentException("Name is required");
+        if (!verifyRIB(command.rib()))
+            throw new IllegalArgumentException("RIB is Invalid");
         AggregateLifecycle.apply(new BeneficaryCreatedEvent(
                 command.id(),
                 command.name(),
@@ -37,5 +39,13 @@ public class BeneficiaryAggregate {
         name = event.name();
         rib = event.rib();
         type = event.type();
+    }
+
+
+    private boolean verifyRIB(String rib) {
+        if (rib == null || rib.isBlank()) {
+            return false;
+        }
+        return true;
     }
 }
