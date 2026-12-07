@@ -9,6 +9,10 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>discovery-service</module>
+        <module>ai-chatbot</module>
+        <module>transactions-service</module>
+        <module>beneficiries-service</module>
     </modules>
 
 </project>
